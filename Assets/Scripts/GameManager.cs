@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     public int lives { get; private set; } = 3;
 
     private int ghostMultiplier = 1;
+    
 
     private void Awake()
     {
@@ -132,8 +133,13 @@ public class GameManager : MonoBehaviour
 
     public void PowerPelletEaten(PowerPellet pellet)
     {
-        for (int i = 0; i < ghosts.Length; i++) {
-            ghosts[i].frightened.Enable(pellet.duration);
+        for (int i = 0; i < ghosts.Length; i++)
+        {
+            if (ghosts[i].ms != null) {
+                ghosts[i].ms.PacmanEatsEnergizer(pellet.duration);   // fantasma roig: via FSM
+            } else {
+                ghosts[i].frightened.Enable(pellet.duration);
+            }
         }
 
         PelletEaten(pellet);

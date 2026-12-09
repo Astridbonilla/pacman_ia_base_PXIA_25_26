@@ -9,6 +9,7 @@ public class Ghost : MonoBehaviour
     public GhostScatter scatter { get; private set; }
     public GhostChase chase { get; private set; }
     public GhostFrightened frightened { get; private set; }
+    public GhostMS ms { get; private set; }
     public GhostBehavior initialBehavior;
     public Transform target;
     public int points = 200;
@@ -20,6 +21,7 @@ public class Ghost : MonoBehaviour
         scatter = GetComponent<GhostScatter>();
         chase = GetComponent<GhostChase>();
         frightened = GetComponent<GhostFrightened>();
+        ms = GetComponent<GhostMS>(); // només el fantasma roig el té
     }
 
     private void Start()
@@ -31,6 +33,10 @@ public class Ghost : MonoBehaviour
     {
         gameObject.SetActive(true);
         movement.ResetState();
+
+        if (ms != null) {
+            ms.ResetMS();
+        }
 
         frightened.Disable();
         chase.Disable();
@@ -53,15 +59,23 @@ public class Ghost : MonoBehaviour
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
+{
+    if (collision.gameObject.layer == LayerMask.NameToLayer("Pacman"))
     {
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Pacman"))
-        {
-            if (frightened.enabled) {
-                GameManager.Instance.GhostEaten(this);
-            } else {
-                GameManager.Instance.PacmanEaten();
-            }
+        // Mort: ignorem col·lisions fins que torne a casa
+        if (ms != null && ms.myState == GhostMS.State.Dead) {
+            return;
+        }
+
+        bool isFrightened = ms != null ? ms.myState == GhostMS.State.Frightened : frightened.enabled;
+
+        if (isFrightened) {
+            if (ms != null) ms.HitPacman();
+            GameManager.Instance.GhostEaten(this);
+        } else {
+            GameManager.Instance.PacmanEaten();
         }
     }
+}
 
 }
