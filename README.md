@@ -5,13 +5,14 @@ Si el Pacman es menja un fantasma, aquest haurà de tornar a la seua posició in
 
 Per a que pase aixó he d'utilitzat una màquina d'estats finits (`GhostMS.cs`) al fantasma roig amb tres estats
 
-- **Chase**: el fantasma persegueix Pacman amb A* (`AIDestinationSetter` apuntant a Pacman). Estat inicial.
+- **Chase**: el fantasma persegueix Pacman.
 
-- **Frightened**: quan Pacman menja una pastilla de poder, el fantasma es posa blau i fuig. Cada 0,5 s tria, entre els punts del mapa (`targets`), el més llunyà de Pacman i va cap allí amb A*. Quan acaba el temporitzador torna a Chase.
+- **Frightened**: quan Pacman menja una pastilla de poder, el fantasma es posa blau i fuig. 
 
-- **Dead**: si Pacman es menja el fantasma estant en Frightened, aquest torna a la posició inicial (només es veuen els ulls), s'atura `deadDuration` segons i després torna a Chase. Mentre està mort no pot matar Pacman.
+- **Dead**: si Pacman es menja el fantasma estant en Frightened, aquest torna a la posició inicial.
 
 ### Canvis
+
 #### GameManager.cs
 ```csharp
 public void PowerPelletEaten(PowerPellet pellet)
