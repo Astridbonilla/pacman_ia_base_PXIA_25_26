@@ -64,7 +64,7 @@ private void OnCollisionEnter2D(Collision2D collision)
 }
 ```
 
-### `GhostMovement.cs`
+#### GhostMovement.cs
 ```csharp
 public enum AIMode { Chase, Flee, Stopped }
 public AIMode mode { get; private set; } = AIMode.Chase;
